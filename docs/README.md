@@ -13,6 +13,40 @@
 
 `pygatherer` is an unofficial python API for the gatherer.
 
+## Installation
+
+In a virtual environment, install the PyPI release with [uv].
+
+```console
+$ uv pip install pygatherer
+```
+
+To install from a checkout of `main`, run `uv pip install .` in the repository
+root with Python 3.11 or later.
+
+## Usage
+
+Pass an integer Multiverse ID to `get_card_by_id` to look up a specific printing.
+For example, `382866` identifies Black Lotus from Vintage Masters.
+
+```python
+from pygatherer import get_card_by_id  # PyPI 0.7.0
+
+try:
+    card = get_card_by_id(382866)
+except ValueError:
+    print("Gatherer did not return a card.")
+else:
+    print(f"{card.name} ({card.expansion})")
+```
+
+If you installed from `main`, replace the import with
+`from pygatherer.cards import get_card_by_id`.
+
+Gatherer currently redirects requests for this ID. `get_card_by_id` raises
+`ValueError` on HTTP redirects, so the example reports a failed lookup even
+though the ID is valid.
+
 ## Links
 
 - [Documentation]
@@ -38,5 +72,6 @@
 [yam_url]: https://github.com/spapanik/yamk
 [ruff_badge]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/charliermarsh/ruff/main/assets/badge/v1.json
 [ruff_url]: https://github.com/charliermarsh/ruff
+[uv]: https://github.com/astral-sh/uv
 [Documentation]: https://pygatherer.readthedocs.io/en/stable/
 [Changelog]: https://pygatherer.readthedocs.io/en/stable/CHANGELOG/
